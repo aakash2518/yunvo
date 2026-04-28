@@ -1,5 +1,3 @@
-import * as dotenv from 'dotenv';
-dotenv.config();
 import express from 'express';
 import cors from 'cors';
 import { createClient } from '@supabase/supabase-js';
@@ -19,9 +17,12 @@ const __dirname = dirname(__filename);
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
+import dotenv from 'dotenv';
+dotenv.config({ path: '../.env' }); // Adjust path if needed
+
 const supabase = createClient(
-    'https://oekrmuuyequzylsrxpxi.supabase.co',
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9la3JtdXV5ZXF1enlsc3J4cHhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2MDk5OTIsImV4cCI6MjA4NzE4NTk5Mn0.RkWQb0rdL6VFxhEs8kifikr_jljIZA8XQmrcQa3a4qM'
+    process.env.VITE_SUPABASE_URL || 'https://oekrmuuyequzylsrxpxi.supabase.co',
+    process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9la3JtdXV5ZXF1enlsc3J4cHhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE2MDk5OTIsImV4cCI6MjA4NzE4NTk5Mn0.RkWQb0rdL6VFxhEs8kifikr_jljIZA8XQmrcQa3a4qM'
 );
 
 // NODES
@@ -254,7 +255,7 @@ app.post('/api/analyze', async (req, res) => {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+                'Authorization': `Bearer ${process.env.GROQ_API_KEY || 'gsk_your_groq_api_key_here'}`,
             },
             body: JSON.stringify({
                 model: 'llama-3.3-70b-versatile',
@@ -710,7 +711,7 @@ app.post('/api/enrich', async (req, res) => {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+                'Authorization': `Bearer ${process.env.GROQ_API_KEY || 'gsk_your_groq_api_key_here'}`,
             },
             body: JSON.stringify({
                 model: 'llama-3.3-70b-versatile',

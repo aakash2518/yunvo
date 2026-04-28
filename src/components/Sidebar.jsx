@@ -14,10 +14,11 @@ export default function Sidebar({
     sidebarTab,
     setSidebarTab,
     onAddHypothesis,
-    onUpdateHypothesisStatus,
     onDeleteHypothesis,
     aiAnalysis,
     aiLoading,
+    isOpen,
+    onClose,
 }) {
     const typeLabel = (type) => {
         const map = { host: 'Host', user: 'User', hash: 'Hash', network_indicator: 'Indicator' };
@@ -25,7 +26,15 @@ export default function Sidebar({
     };
 
     return (
-        <div className="sidebar">
+        <div className={`sidebar ${isOpen ? 'mobile-open' : ''}`}>
+            {/* Mobile Header (Close Button) */}
+            <div className="sidebar-mobile-header mobile-only" style={{ padding: '10px 16px', borderBottom: '1px solid var(--border-subtle)', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 600 }}>Menu</span>
+                <button className="mobile-menu-btn" onClick={onClose} style={{ marginRight: 0 }}>
+                    <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" /></svg>
+                </button>
+            </div>
+
             {/* Search */}
             <div className="sidebar-search">
                 <div className="search-input-wrapper">

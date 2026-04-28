@@ -32,6 +32,10 @@ export default function App() {
     const [pollInterval, setPollInterval] = useState(1800000); // 30 min default
     const [aiAnalysis, setAiAnalysis] = useState('');
     const [aiLoading, setAiLoading] = useState(false);
+    
+    // Mobile responsiveness state
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // Fetch all data
     const fetchData = useCallback(async () => {
@@ -280,6 +284,9 @@ export default function App() {
             {/* Header */}
             <header className="header-bar">
                 <div className="header-logo">
+                    <button className="mobile-menu-btn" onClick={() => setIsSidebarOpen(true)}>
+                        <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" fill="none" strokeWidth="2" strokeLinecap="round" /></svg>
+                    </button>
                     <div className="header-logo-icon">
                         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" /></svg>
                     </div>
@@ -288,7 +295,10 @@ export default function App() {
                         <div className="header-subtitle">Hypothesis-Driven Threat Hunting</div>
                     </div>
                 </div>
-                <div className="header-actions">
+                <button className="mobile-actions-toggle" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+                </button>
+                <div className={`header-actions ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
                     <div className="header-stats">
                         <div className="stat-item">
                             <span style={{
@@ -443,7 +453,18 @@ export default function App() {
                             onDeleteHypothesis={deleteHypothesis}
                             aiAnalysis={aiAnalysis}
                             aiLoading={aiLoading}
+                            isOpen={isSidebarOpen}
+                            onClose={() => setIsSidebarOpen(false)}
                         />
+
+                        {/* Overlays for mobile drawers */}
+                        <div 
+                            className={`mobile-overlay ${isSidebarOpen || selectedNodeId ? 'active' : ''}`}
+                            onClick={() => {
+                                setIsSidebarOpen(false);
+                                setSelectedNodeId(null);
+                            }}
+                        ></div>
 
                         <GraphCanvas
                             nodes={filteredNodes}

@@ -2778,3 +2778,213 @@ body {
 .toggle-switch input:checked+.toggle-slider::before {
   transform: translateX(16px);
 }
+
+/* =============================================
+   MOBILE RESPONSIVENESS
+   ============================================= */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 50px;
+    --sidebar-width: 85vw;
+  }
+
+  /* Header */
+  .header-bar {
+    padding: 0 10px;
+  }
+
+  .header-logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header-logo-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header-title {
+    font-size: 14px;
+  }
+
+  .header-subtitle {
+    display: none;
+  }
+
+  /* Hide header actions on mobile unless toggled */
+  .header-actions {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-direction: column;
+    padding: 10px;
+    gap: 10px;
+    display: none; /* Controlled via react state class .mobile-open */
+    box-shadow: var(--glass-shadow);
+  }
+
+  .header-actions.mobile-open {
+    display: flex;
+  }
+
+  .header-stats {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-right: 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 8px;
+    width: 100%;
+  }
+
+  .header-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Filter Bar */
+  .graph-filter-bar {
+    top: var(--header-height);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding: 0 10px;
+    gap: 16px;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .graph-filter-bar::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .filter-group-label {
+    display: none;
+  }
+
+  /* Main Area */
+  .main-area {
+    flex-direction: column;
+    margin-top: calc(var(--header-height) + 42px);
+    height: calc(100vh - var(--header-height) - 42px);
+  }
+
+  /* Sidebar Drawer */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: var(--glass-shadow);
+    width: var(--sidebar-width);
+    max-width: 320px;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Detail Panel Drawer */
+  .detail-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    width: 85vw;
+    max-width: 360px;
+    box-shadow: var(--glass-shadow);
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .detail-panel:not(.hidden) {
+    transform: translateX(0);
+    display: flex;
+  }
+
+  /* Mobile Overlay */
+  .mobile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Hamburger Menu Button */
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 4px;
+    margin-right: 8px;
+  }
+
+  .mobile-menu-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-only {
+    display: flex !important;
+  }
+
+  /* Modals */
+  .modal-content {
+    width: 90% !important;
+    max-width: 400px;
+    padding: 16px;
+  }
+
+  .modal-body {
+    max-height: 60vh;
+  }
+}
+
+/* Hide mobile menu buttons on desktop */
+@media (min-width: 769px) {
+  .mobile-menu-btn {
+    display: none;
+  }
+  
+  .mobile-actions-toggle {
+    display: none;
+  }
+
+  .mobile-only {
+    display: none !important;
+  }
+}
+
+.mobile-actions-toggle {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-actions-toggle svg {
+  width: 24px;
+  height: 24px;
+}
