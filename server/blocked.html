@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Blocked — Yunvo Security</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0e17;
+            color: #e0e6ed;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(68, 138, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(68, 138, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .shield {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .shield svg {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.4));
+        }
+
+        .shield-path {
+            fill: rgba(255, 23, 68, 0.1);
+            stroke: #ff1744;
+            stroke-width: 1.5;
+        }
+
+        .x-path {
+            stroke: #ff1744;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff1744;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #78909c;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: rgba(17, 22, 35, 0.9);
+            border: 1px solid rgba(255, 23, 68, 0.2);
+            border-radius: 12px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .card p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #b0bec5;
+            margin-bottom: 16px;
+        }
+
+        .blocked-url {
+            background: rgba(255, 23, 68, 0.08);
+            border: 1px solid rgba(255, 23, 68, 0.15);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .blocked-url code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #ff5252;
+            word-break: break-all;
+        }
+
+        .blocked-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #ff1744;
+            font-weight: 700;
+        }
+
+        .contact-section {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 16px;
+        }
+
+        .contact-section p {
+            font-size: 13px;
+            color: #78909c;
+            margin-bottom: 8px;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #448aff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .contact-email:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 24px;
+            font-size: 11px;
+            color: #455a64;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .footer-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ff1744;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.4);
+            }
+
+            50% {
+                opacity: 0.6;
+                box-shadow: 0 0 10px 4px rgba(255, 23, 68, 0.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="container">
+        <div class="shield">
+            <svg viewBox="0 0 24 24">
+                <path class="shield-path" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path class="x-path" d="M9 9l6 6M15 9l-6 6" />
+            </svg>
+        </div>
+        <h1>Access Blocked</h1>
+        <p class="subtitle">This connection has been blocked by your network security policy.</p>
+        <div class="card">
+            <div class="blocked-url">
+                <div>
+                    <div class="blocked-label">Blocked Destination</div>
+                    <code id="blocked-target">—</code>
+                </div>
+            </div>
+            <p>This page has been blocked by your <strong>System Admin</strong> or the <strong>Automated Response
+                    System</strong>. The destination was flagged as a security risk and outbound connections have been
+                denied.</p>
+            <div class="contact-section">
+                <p>If you believe this is an error, please contact your administrator:</p>
+                <a href="mailto:sys@admin.com" class="contact-email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    sys@admin.com
+                </a>
+            </div>
+        </div>
+        <div class="footer">
+            <span class="footer-dot"></span>
+            Yunvo Threat Response System &bull; Automated Security Policy
+        </div>
+    </div>
+    <script>
+        // Show the blocked URL from query params or referrer
+        const params = new URLSearchParams(window.location.search);
+        const target = params.get('target') || window.location.hostname || '—';
+        document.getElementById('blocked-target').textContent = target;
+    </script>
+</body>
+
+</html>
